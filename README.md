@@ -63,3 +63,7 @@ _locales/          日本語・英語の文言
    - `favicon`：サイトのアイコンを表示するため
    - `generativelanguage.googleapis.com`：Gemini API でタブを分類するため（ユーザーがAPIキーを設定した場合のみ）
 5. 審査に提出する（通常は数日）
+
+## ライセンス
+
+[MIT License](LICENSE)

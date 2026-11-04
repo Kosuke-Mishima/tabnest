@@ -1,0 +1,98 @@
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --text: #1f1f23;
+  --muted: #6b6b76;
+  --border: #e3e3e8;
+  --accent: #5b5bd6;
+  --accent-text: #ffffff;
+  --hover: #ececf1;
+  --active: #e2e2fb;
+  --danger: #c4314b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1f;
+    --surface: #26262b;
+    --text: #ececf1;
+    --muted: #9b9ba6;
+    --border: #36363d;
+    --accent: #8b8bf0;
+    --accent-text: #15151a;
+    --hover: #303037;
+    --active: #393962;
+    --danger: #ff6b81;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+}
+h2 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0; }
+section { margin-bottom: 16px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0; }
+.count { color: var(--muted); font-size: 12px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.icon-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; width: 24px; height: 24px; line-height: 1; padding: 0; }
+.icon-btn:hover { background: var(--hover); }
+.link { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
+
+/* Favorites */
+.fav-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; }
+.fav-btn {
+  position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.fav-btn:hover { background: var(--hover); }
+.fav.open .dot { position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+.fav.active .fav-btn { background: var(--active); border-color: var(--accent); }
+.fav.active .dot { background: var(--accent); }
+.fav.dragging { opacity: .4; }
+.fav.drop-target .fav-btn { outline: 2px dashed var(--accent); }
+
+/* Clean up */
+.primary {
+  width: 100%; padding: 9px 12px; border: none; border-radius: 8px;
+  background: var(--accent); color: var(--accent-text); font-weight: 600;
+}
+.primary:disabled { opacity: .6; cursor: progress; }
+.status { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; white-space: pre-line; }
+.status.error { border-color: var(--danger); color: var(--danger); }
+.status .link { margin-left: 6px; }
+
+/* Tab list */
+.tab-list, .group-tabs { list-style: none; margin: 0; padding: 0; }
+.tab {
+  display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer;
+}
+.tab:hover { background: var(--hover); }
+.tab.active { background: var(--active); }
+.tab img { width: 16px; height: 16px; flex: none; }
+.tab .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .close { visibility: hidden; border: none; background: none; color: var(--muted); padding: 0 4px; border-radius: 4px; }
+.tab:hover .close { visibility: visible; }
+.tab .close:hover { background: var(--border); color: var(--text); }
+.tab .pin { color: var(--muted); font-size: 11px; }
+
+.group { margin: 4px 0; }
+.group-head { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.group-head:hover { background: var(--hover); }
+.group-head .swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.group-head .chev { color: var(--muted); width: 10px; transition: transform .12s; }
+.group.collapsed .chev { transform: rotate(-90deg); }
+.group.collapsed .group-tabs { display: none; }
+.group-head .n { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 12px; }
+.group-tabs { margin-left: 10px; padding-left: 6px; border-left: 2px solid var(--border); }
+
+footer { text-align: center; padding-top: 4px; }
+
+/* Chrome のタブグループ色 */
+.c-grey { background: #5f6368; } .c-blue { background: #1a73e8; } .c-red { background: #d93025; }
+.c-yellow { background: #f9ab00; } .c-green { background: #188038; } .c-pink { background: #d01884; }
+.c-purple { background: #a142f4; } .c-cyan { background: #007b83; } .c-orange { background: #fa903e; }

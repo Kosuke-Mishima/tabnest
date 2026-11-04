@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "TabNest — AI Tab Organizer & Favorites"
+  },
+  "extDescription": {
+    "message": "Group your tabs automatically with AI (Gemini) in one click, and pin your everyday sites as Favorites in the side panel."
+  },
+  "actionTitle": {
+    "message": "Open TabNest"
+  },
+  "cmdOpenPanel": {
+    "message": "Open the side panel"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "addCurrentTab": {
+    "message": "Add current tab to Favorites"
+  },
+  "favEmpty": {
+    "message": "Use ＋ to add the current tab"
+  },
+  "favHint": {
+    "message": "Right-click to remove · drag to reorder"
+  },
+  "confirmRemoveFavorite": {
+    "message": "Remove \"$1\" from Favorites?"
+  },
+  "cannotAddFavorite": {
+    "message": "This page can't be added to Favorites"
+  },
+  "alreadyFavorite": {
+    "message": "This site is already in Favorites"
+  },
+  "cleanUp": {
+    "message": "Clean up"
+  },
+  "analyzing": {
+    "message": "Analyzing tabs…"
+  },
+  "analyzingNano": {
+    "message": "Analyzing with Gemini Nano (on-device)…"
+  },
+  "analyzingApi": {
+    "message": "Analyzing with Gemini API…"
+  },
+  "downloadingModel": {
+    "message": "Downloading Gemini Nano… $1%"
+  },
+  "nothingToGroup": {
+    "message": "Nothing to organize (too few ungrouped tabs, or no common topics)"
+  },
+  "cleanupDone": {
+    "message": "Organized $1 tabs ($2)"
+  },
+  "cleanupFailed": {
+    "message": "Clean up failed"
+  },
+  "needApiKey": {
+    "message": "Gemini Nano is unavailable. Please set a Gemini API key."
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undone": {
+    "message": "Undone"
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "tabs": {
+    "message": "Tabs"
+  },
+  "closeTab": {
+    "message": "Close tab"
+  },
+  "untitledGroup": {
+    "message": "(Untitled)"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "aiSection": {
+    "message": "AI"
+  },
+  "aiMode": {
+    "message": "AI engine"
+  },
+  "aiModeAuto": {
+    "message": "Auto (Gemini Nano first, then Gemini API)"
+  },
+  "aiModeNano": {
+    "message": "Gemini Nano only (on-device, free)"
+  },
+  "aiModeApi": {
+    "message": "Gemini API only (cloud)"
+  },
+  "nanoStatus": {
+    "message": "Gemini Nano on this device"
+  },
+  "nano_available": {
+    "message": "Available"
+  },
+  "nano_downloadable": {
+    "message": "Available (downloads on first use)"
+  },
+  "nano_downloading": {
+    "message": "Downloading"
+  },
+  "nano_unavailable": {
+    "message": "Unavailable"
+  },
+  "apiKey": {
+    "message": "Gemini API key"
+  },
+  "apiKeyHint": {
+    "message": "Stored only on this device, never synced. Get a key at"
+  },
+  "model": {
+    "message": "Gemini API model"
+  },
+  "modelHint": {
+    "message": "e.g. gemini-2.5-flash"
+  },
+  "minGroupSize": {
+    "message": "Minimum tabs per group"
+  },
+  "collapseAfter": {
+    "message": "Collapse groups after clean up"
+  },
+  "privacyNote": {
+    "message": "Only when Gemini API is used, titles and URLs of the tabs being organized are sent to Google. With Gemini Nano everything stays on your device."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  }
+}

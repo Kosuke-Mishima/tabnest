@@ -1,0 +1,140 @@
+{
+  "extName": {
+    "message": "TabNest — AIタブ整理 & Favorites"
+  },
+  "extDescription": {
+    "message": "AI（Gemini）でタブをワンクリックで自動グループ化。よく使うサイトをサイドバーにFavoritesとして固定。"
+  },
+  "actionTitle": {
+    "message": "TabNest を開く"
+  },
+  "cmdOpenPanel": {
+    "message": "サイドパネルを開く"
+  },
+  "favorites": {
+    "message": "Favorites"
+  },
+  "addCurrentTab": {
+    "message": "現在のタブをFavoritesに追加"
+  },
+  "favEmpty": {
+    "message": "＋ボタンで現在のタブを追加できます"
+  },
+  "favHint": {
+    "message": "右クリックで削除・ドラッグで並び替え"
+  },
+  "confirmRemoveFavorite": {
+    "message": "「$1」をFavoritesから削除しますか？"
+  },
+  "cannotAddFavorite": {
+    "message": "このページはFavoritesに追加できません"
+  },
+  "alreadyFavorite": {
+    "message": "このサイトはすでにFavoritesにあります"
+  },
+  "cleanUp": {
+    "message": "Clean up"
+  },
+  "analyzing": {
+    "message": "タブを分析中…"
+  },
+  "analyzingNano": {
+    "message": "Gemini Nano（端末内）で分析中…"
+  },
+  "analyzingApi": {
+    "message": "Gemini API で分析中…"
+  },
+  "downloadingModel": {
+    "message": "Gemini Nano をダウンロード中… $1%"
+  },
+  "nothingToGroup": {
+    "message": "整理するタブがありません（グループ外のタブが少ないか、まとまりがありません）"
+  },
+  "cleanupDone": {
+    "message": "$1 個のタブを整理しました（$2）"
+  },
+  "cleanupFailed": {
+    "message": "整理に失敗しました"
+  },
+  "needApiKey": {
+    "message": "Gemini Nano が使えないため、Gemini API キーの設定が必要です"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "undone": {
+    "message": "元に戻しました"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "tabs": {
+    "message": "タブ"
+  },
+  "closeTab": {
+    "message": "タブを閉じる"
+  },
+  "untitledGroup": {
+    "message": "（名前なし）"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "aiSection": {
+    "message": "AI"
+  },
+  "aiMode": {
+    "message": "使用するAI"
+  },
+  "aiModeAuto": {
+    "message": "自動（Gemini Nano を優先し、使えなければ Gemini API）"
+  },
+  "aiModeNano": {
+    "message": "Gemini Nano のみ（端末内・無料）"
+  },
+  "aiModeApi": {
+    "message": "Gemini API のみ（クラウド）"
+  },
+  "nanoStatus": {
+    "message": "この端末の Gemini Nano"
+  },
+  "nano_available": {
+    "message": "利用可能"
+  },
+  "nano_downloadable": {
+    "message": "利用可能（初回にダウンロード）"
+  },
+  "nano_downloading": {
+    "message": "ダウンロード中"
+  },
+  "nano_unavailable": {
+    "message": "利用不可"
+  },
+  "apiKey": {
+    "message": "Gemini API キー"
+  },
+  "apiKeyHint": {
+    "message": "この端末内にのみ保存され、同期されません。キーの取得："
+  },
+  "model": {
+    "message": "Gemini API のモデル"
+  },
+  "modelHint": {
+    "message": "例：gemini-2.5-flash"
+  },
+  "minGroupSize": {
+    "message": "グループを作る最小タブ数"
+  },
+  "collapseAfter": {
+    "message": "整理後にグループを折りたたむ"
+  },
+  "privacyNote": {
+    "message": "Gemini API を使う場合のみ、整理対象タブのタイトルとURLが Google に送信されます。Gemini Nano の場合はすべて端末内で処理されます。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saved": {
+    "message": "保存しました"
+  }
+}

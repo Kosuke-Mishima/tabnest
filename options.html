@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TabNest</title>
+  <style>
+    :root { --bg:#f7f7f8; --surface:#fff; --text:#1f1f23; --muted:#6b6b76; --border:#e3e3e8; --accent:#5b5bd6; --ok:#188038; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#1b1b1f; --surface:#26262b; --text:#ececf1; --muted:#9b9ba6; --border:#36363d; --accent:#8b8bf0; --ok:#5fd38a; }
+    }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif; }
+    main { max-width:640px; margin:32px auto; padding:0 16px; }
+    h1 { font-size:20px; }
+    fieldset { border:1px solid var(--border); background:var(--surface); border-radius:10px; padding:16px; margin:0 0 16px; }
+    legend { font-weight:600; padding:0 6px; }
+    label { display:block; margin:10px 0 4px; font-weight:500; }
+    input[type=text], input[type=password], input[type=number], select { width:100%; padding:7px 9px; border:1px solid var(--border); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
+    .row { display:flex; gap:8px; align-items:center; }
+    .hint { color:var(--muted); font-size:12px; margin:4px 0 0; }
+    .badge { display:inline-block; padding:1px 8px; border-radius:99px; border:1px solid var(--border); font-size:12px; }
+    button { font:inherit; padding:8px 16px; border:none; border-radius:8px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; }
+    #saved { color:var(--ok); margin-left:10px; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>TabNest — <span data-i18n="settings"></span></h1>
+
+  <fieldset>
+    <legend data-i18n="aiSection"></legend>
+    <label for="aiMode" data-i18n="aiMode"></label>
+    <select id="aiMode">
+      <option value="auto" data-i18n="aiModeAuto"></option>
+      <option value="nano" data-i18n="aiModeNano"></option>
+      <option value="api" data-i18n="aiModeApi"></option>
+    </select>
+    <p class="hint"><span data-i18n="nanoStatus"></span>: <span id="nanoStatus" class="badge">…</span></p>
+
+    <label for="apiKey" data-i18n="apiKey"></label>
+    <input id="apiKey" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint"><span data-i18n="apiKeyHint"></span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></p>
+
+    <label for="model" data-i18n="model"></label>
+    <input id="model" type="text" spellcheck="false">
+    <p class="hint" data-i18n="modelHint"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend data-i18n="cleanUp"></legend>
+    <label for="minGroupSize" data-i18n="minGroupSize"></label>
+    <input id="minGroupSize" type="number" min="1" max="10">
+    <label class="row"><input id="collapse" type="checkbox"> <span data-i18n="collapseAfter"></span></label>
+  </fieldset>
+
+  <p class="hint" data-i18n="privacyNote"></p>
+  <button id="save" data-i18n="save"></button><span id="saved" hidden data-i18n="saved"></span>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

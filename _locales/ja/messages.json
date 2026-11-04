@@ -136,5 +136,11 @@
   },
   "saved": {
     "message": "保存しました"
+  },
+  "dropToEnd": {
+    "message": "ここにドロップでグループの外・末尾へ"
+  },
+  "moveFailed": {
+    "message": "移動できませんでした"
   }
 }

@@ -1,6 +1,9 @@
 import { localize, t } from './lib/i18n.js';
 import { getFavorites, saveFavorites } from './lib/storage.js';
-import { cleanUp, undoCleanUp, openFavorite, matchesFavorite, isWebUrl } from './lib/tabs.js';
+import {
+  cleanUp, undoCleanUp, openFavorite, matchesFavorite, isWebUrl,
+  moveTabRelative, moveTabToGroup, moveTabToEnd, moveGroupRelative, moveGroupToEnd
+} from './lib/tabs.js';
 
 localize();
 
@@ -128,6 +131,8 @@ function tabItem(tab) {
   const li = document.createElement('li');
   li.className = 'tab' + (tab.active ? ' active' : '');
   li.title = tab.title || tab.url;
+  li.draggable = true;
+  li.dataset.tabId = tab.id;
 
   const img = document.createElement('img');
   img.alt = '';
@@ -182,6 +187,8 @@ async function renderTabs() {
       wrap.className = 'group' + (g?.collapsed ? ' collapsed' : '');
       const head = document.createElement('div');
       head.className = 'group-head';
+      head.draggable = true;
+      head.dataset.groupId = tab.groupId;
       head.innerHTML = '<span class="chev">▾</span><span class="swatch"></span><span class="name"></span><span class="n"></span>';
       head.querySelector('.swatch').classList.add(`c-${g?.color || 'grey'}`);
       head.querySelector('.name').textContent = g?.title || t('untitledGroup');
@@ -197,13 +204,116 @@ async function renderTabs() {
     const n = currentGroupEl.parentElement.querySelector('.n');
     n.textContent = String(currentGroupEl.children.length);
   }
+
+  // 一覧の末尾（グループの外）へのドロップ用
+  const end = document.createElement('li');
+  end.className = 'drop-end';
+  end.dataset.dropEnd = '1';
+  end.textContent = t('dropToEnd');
+  list.append(end);
 }
+
+// ---------------- ドラッグ＆ドロップ ----------------
+// タブ：別のタブの上下に落とすと並べ替え（移動先のグループに入る/抜ける）、
+//       グループ名に落とすとそのグループに追加、末尾の枠に落とすとグループ外の最後へ。
+// グループ：グループ名をドラッグすると、グループごと並べ替え。
+
+let drag = null;        // { type: 'tab' | 'group', id }
+let dropTarget = null;  // { el, mode: 'before' | 'after' | 'into' | 'end' }
+
+function clearDropMark() {
+  if (dropTarget) dropTarget.el.classList.remove('drop-before', 'drop-after', 'drop-into', 'drop-over');
+  dropTarget = null;
+}
+
+function resolveDrop(e) {
+  const el = e.target.closest('.tab, .group-head, .drop-end');
+  if (!el) return null;
+  if (el.dataset.dropEnd) return { el, mode: 'end' };
+  const rect = el.getBoundingClientRect();
+  const lower = e.clientY > rect.top + rect.height / 2;
+  if (el.classList.contains('group-head')) {
+    const gid = Number(el.dataset.groupId);
+    if (drag.type === 'group') return gid === drag.id ? null : { el, mode: 'before' };
+    return { el, mode: 'into' };
+  }
+  const tabId = Number(el.dataset.tabId);
+  if (drag.type === 'tab' && tabId === drag.id) return null;
+  return { el, mode: lower ? 'after' : 'before' };
+}
+
+const list = $('tabList');
+
+list.addEventListener('dragstart', (e) => {
+  const head = e.target.closest('.group-head');
+  const tab = e.target.closest('.tab');
+  if (head) drag = { type: 'group', id: Number(head.dataset.groupId) };
+  else if (tab) drag = { type: 'tab', id: Number(tab.dataset.tabId) };
+  else return;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', '');
+  (head || tab).classList.add('dragging');
+  list.classList.add('is-dragging');
+});
+
+list.addEventListener('dragover', (e) => {
+  if (!drag) return;
+  const next = resolveDrop(e);
+  if (!next) { clearDropMark(); return; }
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  if (dropTarget && dropTarget.el === next.el && dropTarget.mode === next.mode) return;
+  clearDropMark();
+  dropTarget = next;
+  next.el.classList.add(next.mode === 'end' ? 'drop-over' : `drop-${next.mode}`);
+});
+
+list.addEventListener('dragleave', (e) => {
+  if (!list.contains(e.relatedTarget)) clearDropMark();
+});
+
+list.addEventListener('drop', async (e) => {
+  e.preventDefault();
+  const target = dropTarget;
+  const source = drag;
+  clearDropMark();
+  if (!target || !source) return;
+  try {
+    const { el, mode } = target;
+    if (source.type === 'tab') {
+      if (mode === 'end') await moveTabToEnd(source.id);
+      else if (mode === 'into') await moveTabToGroup(source.id, Number(el.dataset.groupId));
+      else await moveTabRelative(source.id, Number(el.dataset.tabId), mode === 'after');
+    } else {
+      if (mode === 'end') {
+        await moveGroupToEnd(source.id);
+      } else {
+        // グループ名の上に落とした場合は、そのグループの先頭タブの前へ
+        const targetTabId = el.classList.contains('group-head')
+          ? Number(el.parentElement.querySelector('.tab').dataset.tabId)
+          : Number(el.dataset.tabId);
+        await moveGroupRelative(source.id, targetTabId, mode === 'after');
+      }
+    }
+  } catch (err) {
+    console.error(err);
+    showStatus(`${t('moveFailed')}\n${err.message}`, { error: true });
+  }
+});
+
+list.addEventListener('dragend', () => {
+  clearDropMark();
+  drag = null;
+  list.classList.remove('is-dragging');
+  list.querySelectorAll('.dragging').forEach((x) => x.classList.remove('dragging'));
+  scheduleRender();
+});
 
 // ---------------- 更新の監視 ----------------
 
 let renderQueued = false;
 function scheduleRender() {
-  if (renderQueued) return;
+  if (renderQueued || drag) return; // ドラッグ中は再描画しない（終了時に描画）
   renderQueued = true;
   requestAnimationFrame(async () => {
     renderQueued = false;

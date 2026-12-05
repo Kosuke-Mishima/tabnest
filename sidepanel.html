@@ -35,6 +35,16 @@
     <button id="optionsBtn" class="link" data-i18n="settings"></button>
   </footer>
 
+  <div id="picker" class="picker" hidden>
+    <div class="picker-box" role="dialog" aria-modal="true" aria-labelledby="pickerHeading">
+      <h3 id="pickerHeading" data-i18n="splitPickerTitle"></h3>
+      <p class="picker-source"><span data-i18n="splitSource"></span>: <span id="pickerSourceTitle"></span></p>
+      <input id="pickerSearch" type="search" data-i18n-attr="placeholder:splitSearch">
+      <ul id="pickerList" class="picker-list"></ul>
+      <button id="pickerCancel" class="link" data-i18n="cancel"></button>
+    </div>
+  </div>
+
   <template id="favTpl">
     <li class="fav" draggable="true">
       <button class="fav-btn"><img alt="" width="24" height="24"><span class="dot"></span></button>

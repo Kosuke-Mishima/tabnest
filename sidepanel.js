@@ -2,7 +2,8 @@ import { localize, t } from './lib/i18n.js';
 import { getFavorites, saveFavorites } from './lib/storage.js';
 import {
   cleanUp, undoCleanUp, openFavorite, matchesFavorite, isWebUrl,
-  moveTabRelative, moveTabToGroup, moveTabToEnd, moveGroupRelative, moveGroupToEnd
+  moveTabRelative, moveTabToGroup, moveTabToEnd, moveGroupRelative, moveGroupToEnd,
+  splitSupported, splitWithTab, splitWithNewTab, unsplit, SPLIT_NONE
 } from './lib/tabs.js';
 
 localize();
@@ -148,8 +149,25 @@ function tabItem(tab) {
     pin.textContent = '📌';
     li.append(pin);
   }
+  if (splitSupported()) {
+    const inSplit = tab.splitViewId !== SPLIT_NONE;
+    if (inSplit) {
+      li.classList.add('in-split');
+      li.dataset.split = tab.splitViewId;
+    }
+    const split = document.createElement('button');
+    split.className = 'row-btn split-btn' + (inSplit ? ' on' : '');
+    split.textContent = inSplit ? '⊟' : '◫';
+    split.title = t(inSplit ? 'unsplit' : 'splitView');
+    split.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (inSplit) run(() => unsplit(tab.splitViewId));
+      else openSplitPicker(tab);
+    });
+    li.append(split);
+  }
   const close = document.createElement('button');
-  close.className = 'close';
+  close.className = 'row-btn close';
   close.textContent = '×';
   close.title = t('closeTab');
   close.addEventListener('click', (e) => {
@@ -205,6 +223,14 @@ async function renderTabs() {
     n.textContent = String(currentGroupEl.children.length);
   }
 
+  // 分割中の2タブを1組として表示する
+  list.querySelectorAll('.in-split').forEach((el) => {
+    const prev = el.previousElementSibling;
+    const next = el.nextElementSibling;
+    if (prev?.dataset.split !== el.dataset.split) el.classList.add('split-first');
+    if (next?.dataset.split !== el.dataset.split) el.classList.add('split-last');
+  });
+
   // 一覧の末尾（グループの外）へのドロップ用
   const end = document.createElement('li');
   end.className = 'drop-end';
@@ -212,6 +238,85 @@ async function renderTabs() {
   end.textContent = t('dropToEnd');
   list.append(end);
 }
+
+// ---------------- 画面分割 ----------------
+
+async function run(fn) {
+  try {
+    await fn();
+  } catch (err) {
+    console.error(err);
+    showStatus(`${t('splitFailed')}\n${err.message}`, { error: true });
+  }
+}
+
+let pickerSource = null;
+
+async function openSplitPicker(tab) {
+  pickerSource = tab;
+  const tabs = await chrome.tabs.query({ windowId });
+  const candidates = tabs.filter((x) => x.id !== tab.id && x.splitViewId === SPLIT_NONE);
+  const list = $('pickerList');
+  list.replaceChildren();
+
+  const newItem = document.createElement('li');
+  newItem.className = 'pick new';
+  newItem.tabIndex = 0;
+  newItem.innerHTML = '<span class="plus">＋</span><span class="title"></span>';
+  newItem.querySelector('.title').textContent = t('splitNewTab');
+  newItem.addEventListener('click', () => choose(() => splitWithNewTab(tab.id)));
+  list.append(newItem);
+
+  for (const c of candidates) {
+    const li = document.createElement('li');
+    li.className = 'pick';
+    li.tabIndex = 0;
+    li.dataset.search = `${c.title || ''} ${c.url || ''}`.toLowerCase();
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = favicon(c.url || c.pendingUrl || '');
+    const title = document.createElement('span');
+    title.className = 'title';
+    title.textContent = c.title || c.url;
+    li.append(img, title);
+    li.addEventListener('click', () => choose(() => splitWithTab(tab.id, c.id)));
+    list.append(li);
+  }
+
+  $('pickerSourceTitle').textContent = tab.title || tab.url;
+  $('pickerSearch').value = '';
+  $('picker').hidden = false;
+  $('pickerSearch').focus();
+}
+
+function closePicker() {
+  $('picker').hidden = true;
+  pickerSource = null;
+}
+
+async function choose(fn) {
+  closePicker();
+  await run(fn);
+}
+
+$('pickerSearch').addEventListener('input', () => {
+  const q = $('pickerSearch').value.trim().toLowerCase();
+  $('pickerList').querySelectorAll('.pick:not(.new)').forEach((li) => {
+    li.hidden = q !== '' && !li.dataset.search.includes(q);
+  });
+});
+$('pickerSearch').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const first = [...$('pickerList').querySelectorAll('.pick:not(.new)')].find((li) => !li.hidden);
+    (first || $('pickerList').querySelector('.pick.new'))?.click();
+  }
+});
+$('pickerList').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList.contains('pick')) e.target.click();
+});
+$('pickerCancel').addEventListener('click', closePicker);
+$('picker').addEventListener('click', (e) => { if (e.target === $('picker')) closePicker(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pickerSource) closePicker(); });
 
 // ---------------- ドラッグ＆ドロップ ----------------
 // タブ：別のタブの上下に落とすと並べ替え（移動先のグループに入る/抜ける）、

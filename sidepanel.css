@@ -75,9 +75,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tab.active { background: var(--active); }
 .tab img { width: 16px; height: 16px; flex: none; }
 .tab .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tab .close { visibility: hidden; border: none; background: none; color: var(--muted); padding: 0 4px; border-radius: 4px; }
-.tab:hover .close { visibility: visible; }
-.tab .close:hover { background: var(--border); color: var(--text); }
+.tab .row-btn { visibility: hidden; border: none; background: none; color: var(--muted); padding: 0 4px; border-radius: 4px; }
+.tab:hover .row-btn, .tab .split-btn.on { visibility: visible; }
+.tab .row-btn:hover { background: var(--border); color: var(--text); }
 .tab .pin { color: var(--muted); font-size: 11px; }
 
 .group { margin: 4px 0; }
@@ -113,3 +113,25 @@ footer { text-align: center; padding-top: 4px; }
 }
 .tab-list.is-dragging .drop-end { border-color: var(--border); color: var(--muted); }
 .drop-end.drop-over { border-color: var(--accent); color: var(--accent); background: var(--active); }
+
+/* 画面分割 */
+.tab .split-btn.on { color: var(--accent); }
+.tab.in-split { border-radius: 0; background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+.tab.in-split.active { background: var(--active); }
+.tab.split-first { border-top-left-radius: 6px; border-top-right-radius: 6px; }
+.tab.split-last { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; margin-bottom: 2px; }
+
+.picker { position: fixed; inset: 0; background: rgb(0 0 0 / .35); display: flex; align-items: flex-start; justify-content: center; padding: 48px 12px 12px; z-index: 10; }
+.picker[hidden] { display: none; }
+.picker-box { width: 100%; max-height: 100%; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / .2); }
+.picker-box h3 { margin: 0; font-size: 14px; }
+.picker-source { margin: 0; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pickerSearch { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+.picker-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; }
+.pick { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 6px; cursor: pointer; }
+.pick:hover, .pick:focus { background: var(--hover); outline: none; }
+.pick img { width: 16px; height: 16px; flex: none; }
+.pick .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick.new { font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); border-radius: 6px 6px 0 0; margin-bottom: 4px; }
+.pick .plus { width: 16px; text-align: center; }
+.picker-box .link { align-self: flex-end; }

@@ -142,5 +142,29 @@
   },
   "moveFailed": {
     "message": "Couldn't move"
+  },
+  "splitView": {
+    "message": "Split view"
+  },
+  "unsplit": {
+    "message": "Exit split view"
+  },
+  "splitPickerTitle": {
+    "message": "Choose a tab to split with"
+  },
+  "splitSource": {
+    "message": "Left"
+  },
+  "splitSearch": {
+    "message": "Search tabs"
+  },
+  "splitNewTab": {
+    "message": "New tab"
+  },
+  "splitFailed": {
+    "message": "Couldn't split"
+  },
+  "cancel": {
+    "message": "Cancel"
   }
 }

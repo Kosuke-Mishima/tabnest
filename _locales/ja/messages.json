@@ -142,5 +142,29 @@
   },
   "moveFailed": {
     "message": "移動できませんでした"
+  },
+  "splitView": {
+    "message": "画面分割"
+  },
+  "unsplit": {
+    "message": "分割を解除"
+  },
+  "splitPickerTitle": {
+    "message": "分割する相手を選択"
+  },
+  "splitSource": {
+    "message": "左側"
+  },
+  "splitSearch": {
+    "message": "タブを検索"
+  },
+  "splitNewTab": {
+    "message": "新しいタブ"
+  },
+  "splitFailed": {
+    "message": "画面分割できませんでした"
+  },
+  "cancel": {
+    "message": "キャンセル"
   }
 }

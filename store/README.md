@@ -81,8 +81,11 @@ The developer collects no data. Only when the Gemini API is used are the titles 
 | 欄 | ファイル |
 |---|---|
 | ストアアイコン（128×128） | `icons/icon128.png` |
-| スクリーンショット（1280×800） | `store/images/screenshot-1.png` 〜 `screenshot-4.png`（この順番で） |
-| プロモーション用タイル（小、440×280） | `store/images/promo-tile-440x280.png` |
+| スクリーンショット（1280×800）日本語 | `store/images/ja/screenshot-1.png` 〜 `screenshot-4.png`（この順番で） |
+| スクリーンショット（1280×800）英語・全言語向け | `store/images/en/screenshot-1.png` 〜 `screenshot-4.png`（この順番で） |
+| プロモーション用タイル（小、440×280） | 日本語 `store/images/ja/promo-tile-440x280.png`、英語 `store/images/en/promo-tile-440x280.png` |
+
+ダッシュボードでは「全言語向け」の画像に英語版を、日本語の掲載情報に日本語版を設定します。
 
 ### 連絡先・リンク
 

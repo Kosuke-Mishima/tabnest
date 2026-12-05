@@ -62,7 +62,7 @@ _locales/          日本語・英語の文言
 
 ## Chrome ウェブストアへの公開
 
-申請の手順と、各欄に入力する内容は [store/README.md](store/README.md) にまとめています。ストア用の画像は `store/images/` にあります。
+申請の手順と、各欄に入力する内容は [store/README.md](store/README.md) にまとめています。ストア用の画像は `store/images/ja/`（日本語）と `store/images/en/`（英語）にあります。
 
 ## ライセンス
 

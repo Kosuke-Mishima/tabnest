@@ -104,7 +104,7 @@ $('cleanupBtn').addEventListener('click', async () => {
       return;
     }
     lastCleanupTabIds = result.tabIds;
-    const summary = result.groups.map((g) => `・${g.name} (${g.count})`).join('\n');
+    const summary = result.groups.map((g) => `${t('bullet')}${g.name} (${g.count})`).join('\n');
     const engine = result.engine === 'nano' ? 'Gemini Nano' : 'Gemini API';
     showStatus(`${t('cleanupDone', [String(result.tabIds.length), engine])}\n${summary}`, { undo: true });
   } catch (e) {

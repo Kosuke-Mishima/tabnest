@@ -62,16 +62,7 @@ _locales/          日本語・英語の文言
 
 ## Chrome ウェブストアへの公開
 
-1. このフォルダを zip にまとめる（`manifest.json` が zip の直下に来るようにする）
-2. [Chrome Web Store デベロッパー ダッシュボード](https://chrome.google.com/webstore/devconsole) に登録する（初回のみ登録料 5 USD）
-3. zip をアップロードし、説明文・スクリーンショット（1280×800）・プライバシーポリシー（[PRIVACY.md](PRIVACY.md) の公開URL）を入力する
-4. 「権限の理由」欄に以下を記入する
-   - `tabs` / `tabGroups`：タブのタイトルとURLを読み取り、グループ化するため
-   - `sidePanel`：Favorites とタブ一覧を表示するため
-   - `storage`：設定と Favorites を保存するため
-   - `favicon`：サイトのアイコンを表示するため
-   - `generativelanguage.googleapis.com`：Gemini API でタブを分類するため（ユーザーがAPIキーを設定した場合のみ）
-5. 審査に提出する（通常は数日）
+申請の手順と、各欄に入力する内容は [store/README.md](store/README.md) にまとめています。ストア用の画像は `store/images/` にあります。
 
 ## ライセンス
 

@@ -3,7 +3,7 @@
     "message": "TabNest — AIタブ整理 & Favorites"
   },
   "extDescription": {
-    "message": "AI（Gemini）でタブをワンクリックで自動グループ化。よく使うサイトをサイドバーにFavoritesとして固定。"
+    "message": "AI（Gemini）でタブをワンクリックで自動グループ化。よく使うサイトをFavoritesとして固定し、2画面分割もサイドパネルから操作できます。"
   },
   "actionTitle": {
     "message": "TabNest を開く"

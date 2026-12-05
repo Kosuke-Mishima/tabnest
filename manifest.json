@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "TabNest",
   "description": "__MSG_extDescription__",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "default_locale": "ja",
   "minimum_chrome_version": "138",
   "icons": {
